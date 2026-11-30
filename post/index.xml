@@ -1,4 +1,30 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Posts on Note To Self ~One Step At A Time~</title><link>https://kkawazoe.github.io/post/</link><description>Recent content in Posts on Note To Self ~One Step At A Time~</description><generator>Hugo</generator><language>jp</language><lastBuildDate>Wed, 25 Nov 2026 16:37:40 +0900</lastBuildDate><atom:link href="https://kkawazoe.github.io/post/index.xml" rel="self" type="application/rss+xml"/><item><title>Ruby 4.0 リリースノートまとめ</title><link>https://kkawazoe.github.io/blog/2026/11/25/ruby-4-0-release-notes-summary/</link><pubDate>Wed, 25 Nov 2026 16:37:40 +0900</pubDate><guid>https://kkawazoe.github.io/blog/2026/11/25/ruby-4-0-release-notes-summary/</guid><description>&lt;p&gt;Ruby 4.0 リリースノートについてまとめたものを備忘録として残しておく&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Posts on Note To Self ~One Step At A Time~</title><link>https://kkawazoe.github.io/post/</link><description>Recent content in Posts on Note To Self ~One Step At A Time~</description><generator>Hugo</generator><language>jp</language><lastBuildDate>Mon, 30 Nov 2026 18:36:09 +0900</lastBuildDate><atom:link href="https://kkawazoe.github.io/post/index.xml" rel="self" type="application/rss+xml"/><item><title>SSM Session Manager 経由で DB クライアントから RDS に接続する</title><link>https://kkawazoe.github.io/blog/2026/11/30/rds-port-forwarding-via-ssm-session-manager/</link><pubDate>Mon, 30 Nov 2026 18:36:09 +0900</pubDate><guid>https://kkawazoe.github.io/blog/2026/11/30/rds-port-forwarding-via-ssm-session-manager/</guid><description>&lt;p&gt;SSH 鍵を使わずに SSM Session Manager のポートフォワードで踏み台経由で RDS に接続する方法を備忘録として残しておく&lt;/p&gt;
+&lt;h2 id="背景"&gt;背景&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;これまでは pgAdmin などの DB クライアントから、踏み台 EC2 への SSH トンネル経由で RDS に接続していた&lt;/li&gt;
+&lt;li&gt;そのためローカルに EC2 キーペアの秘密鍵 (&lt;code&gt;.pem&lt;/code&gt;) を置いておく必要があった&lt;/li&gt;
+&lt;li&gt;ローカルに秘密鍵を置かない運用にしたかったので、SSM Session Manager のポートフォワードに切り替えた&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="構成"&gt;構成&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;DB クライアント (pgAdmin など)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; │ localhost:5433
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; ▼
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;session-manager-plugin (ローカル)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; │ HTTPS (443) で SSM に接続
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; ▼
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;踏み台 EC2 (SSM Agent)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; │ 5432
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; ▼
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;RDS (PostgreSQL)
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;ローカルから踏み台への通信は SSM 経由になるため、踏み台の 22 番ポートを開けておく必要がない&lt;/li&gt;
+&lt;li&gt;認証は IAM で行われるため、SSH 鍵が不要になる&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="前提条件"&gt;前提条件&lt;/h2&gt;
+&lt;h3 id="ローカル側"&gt;ローカル側&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;AWS CLI がインストールされていること&lt;/p&gt;</description></item><item><title>Ruby 4.0 リリースノートまとめ</title><link>https://kkawazoe.github.io/blog/2026/11/25/ruby-4-0-release-notes-summary/</link><pubDate>Wed, 25 Nov 2026 16:37:40 +0900</pubDate><guid>https://kkawazoe.github.io/blog/2026/11/25/ruby-4-0-release-notes-summary/</guid><description>&lt;p&gt;Ruby 4.0 リリースノートについてまとめたものを備忘録として残しておく&lt;/p&gt;
 &lt;p&gt;Ruby 4.0.0 は 2025-12-25 にリリースされた&lt;br&gt;
 本記事は公式のリリースアナウンスと NEWS.md (Ruby 3.4.0 からの変更点) をもとにまとめている&lt;/p&gt;
 &lt;p&gt;Ruby 4.0 のリリースノートは以下の通り&lt;/p&gt;
